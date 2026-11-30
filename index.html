@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#242722">
+<meta name="description" content="DAYFORM 日形研究所，整理生活效率、數位工具、聰明理財與實用資源，讓日常問題更容易找到解法。">
+<meta property="og:title" content="DAYFORM 日形研究所｜日常有解，生活有形">
+<meta property="og:description" content="生活資訊、數位工具與實用技巧，讓每天更有效率。">
+<meta property="og:type" content="website">
+<title>DAYFORM 日形研究所｜日常有解，生活有形</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{--paper:#F5F2E9;--ink:#242722;--green:#B9D96B;--muted:#74766d;--line:#dedacf;--white:#fffefa;--soft:#eef2e3;--red:#9e493d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#f5f2e9f2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.04em}.mark{width:40px;height:40px;background:var(--ink);color:#fff;border-radius:12px;display:grid;place-items:center;font-size:23px;position:relative}.mark:after{content:"";width:9px;height:9px;background:var(--green);border:2px solid var(--paper);border-radius:50%;position:absolute;right:-3px;bottom:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em}
+nav{display:flex;gap:17px;flex-wrap:wrap;font-size:13px;font-weight:700}nav a:hover,.link:hover{color:#65832d}
+.hero{padding:64px 0 42px;display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}.kicker{font-size:12px;font-weight:850;letter-spacing:.15em;color:#668331}.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.15;letter-spacing:-.04em;margin:12px 0}.lead{font-size:17px;color:#5d6056;max-width:560px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:999px;border:1px solid var(--ink);font-size:14px;font-weight:750;cursor:pointer}.btn.primary{background:var(--ink);color:white}.btn.secondary{background:transparent}
+.hero-art{min-height:300px;border-radius:25px;background:radial-gradient(circle at 72% 22%,#dce9b8 0 14%,transparent 14.5%),linear-gradient(135deg,#e6dfd0,#fdfbf5 60%,#dce7bd);display:flex;align-items:end;padding:25px}.note{background:#fffefaeb;border-radius:17px;padding:22px;width:min(300px,100%);box-shadow:0 15px 40px #24272212}.note em{font:italic 27px Georgia,serif}.note p{font-size:13px;color:var(--muted);margin-bottom:0}
+section.block{padding:28px 0 48px;scroll-margin-top:88px}.section-head{margin-bottom:18px}.section-head h2{font-size:29px;margin:4px 0}.section-head p{font-size:14px;color:var(--muted);margin:0}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.category{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px;cursor:pointer}.category b{font-size:12px;color:#668331;letter-spacing:.1em}.category h3{margin:7px 0 2px;font-size:17px}.category p{font-size:13px;color:var(--muted);margin:0}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.toolbar input,.toolbar select{border:1px solid var(--line);background:var(--white);border-radius:12px;padding:11px 13px;color:var(--ink)}.toolbar input{flex:1;min-width:210px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}.thumb{height:118px;padding:15px;display:flex;align-items:end;background:linear-gradient(135deg,#e4e9d5,#f1e9d9)}.thumb.t2{background:linear-gradient(135deg,#d9e3df,#f4eee2)}.thumb.t3{background:linear-gradient(135deg,#e8dfd1,#dfe9c5)}.thumb.t4{background:linear-gradient(135deg,#e8e2d6,#d4e1d1)}.thumb span{background:var(--ink);color:white;border-radius:99px;padding:4px 9px;font-size:11px}.cardbody{padding:16px;display:flex;flex-direction:column;flex:1}.card h3{margin:0 0 7px;font-size:17px;line-height:1.4}.card p{margin:0;color:var(--muted);font-size:13px}.meta{font-size:11px;color:#85877e;margin-top:auto;padding-top:12px}.read{display:inline-block;margin-top:12px;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.empty{padding:24px;text-align:center;color:var(--muted);background:var(--white);border:1px dashed var(--line);border-radius:16px}
+.resource{background:var(--green);border-radius:22px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px}.resource h2{margin:4px 0;font-size:26px}.resource p{margin:0;color:#4c5837;font-size:14px}
+.toolbox{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:21px}.panel h3{font-size:19px;margin:0 0 14px}.field{display:grid;grid-template-columns:1fr 150px;gap:12px;align-items:center;margin:11px 0}.field label{font-size:14px;font-weight:650}.field input{width:100%;border:1px solid var(--line);border-radius:10px;background:white;padding:10px;text-align:right}.field input:focus,.toolbar input:focus{outline:2px solid var(--green);outline-offset:1px}.result{background:var(--ink);color:white;border-radius:16px;padding:17px;margin-bottom:12px}.result small{color:#d7ddca}.total{font-size:34px;font-weight:850}.stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.stat:last-child{border:0}.bar{height:9px;background:#ebe8df;border-radius:99px;overflow:hidden;margin:6px 0 13px}.fill{height:100%;background:#9cbd50;width:0;border-radius:99px}.hint{font-size:12px;color:var(--muted)}.tip{background:var(--soft);color:#4c5837;border-radius:12px;padding:12px;font-size:13px;margin-top:13px}
+.article{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,32px);max-width:850px}.article h3{font-size:24px;margin:0 0 8px}.article h4{font-size:18px;margin:22px 0 5px}.article p,.article li{color:#55584f}.article .disclaimer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+.about{display:grid;grid-template-columns:.7fr 1.3fr;gap:30px}.about p{color:#606258;margin-top:0}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){.nav{align-items:flex-start;flex-direction:column;padding:12px 0}nav{gap:12px}.hero{grid-template-columns:1fr;padding-top:42px}.hero-art{min-height:235px}.categories{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.toolbox{grid-template-columns:1fr}.about{grid-template-columns:1fr;gap:10px}.resource{align-items:flex-start;flex-direction:column}}
+@media(max-width:420px){.field{grid-template-columns:1fr 115px}.categories{gap:8px}.category{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><span class="mark">D</span><span>DAYFORM<small>日形研究所</small></span></a>
+<nav aria-label="主要導覽"><a href="#home">首頁</a><a href="#categories">分類</a><a href="#articles">文章</a><a href="#budget">預算工具</a><a href="#resources">資源</a><a href="#about">關於</a></nav>
+</div></header>
+<main><div class="wrap">
+<section class="hero" id="home">
+<div><div class="kicker">MAKE EVERYDAY EASIER.</div><h1>日常有解，<br>生活有形。</h1>
+<p class="lead">整理生活資訊、數位工具與實用技巧，把複雜的事情，變成簡單可執行的方法。</p>
+<div class="actions"><a class="btn primary" href="#articles">探索文章 →</a><a class="btn secondary" href="#budget">使用免費工具</a></div></div>
+<div class="hero-art"><div class="note"><div class="kicker">A BETTER DAILY ROUTINE</div><em>Small steps,<br>better days.</em><p>從一個小方法開始，讓每天更順手。</p></div></div>
+</section>
+
+<section class="block" id="categories"><div class="section-head"><div class="kicker">EXPLORE</div><h2>從生活問題開始</h2><p>選擇分類，找到適合自己的方法與工具。</p></div>
+<div class="categories">
+<button class="category filter" data-category="生活效率"><b>01 / LIFE</b><h3>生活效率</h3><p>時間管理、規劃、日常技巧</p></button>
+<button class="category filter" data-category="數位工具"><b>02 / DIGITAL</b><h3>數位工具</h3><p>AI 工具、免費網站、軟體教學</p></button>
+<button class="category filter" data-category="聰明理財"><b>03 / MONEY</b><h3>聰明理財</h3><p>預算規劃、消費與財務管理</p></button>
+<button class="category filter" data-category="實用資源"><b>04 / TOOLS</b><h3>實用資源</h3><p>模板、清單、計算器與指南</p></button>
+</div></section>
+
+<section class="block" id="articles"><div class="section-head"><div class="kicker">THE LIBRARY</div><h2>文章與實用指南</h2><p>可以搜尋關鍵字，或依照分類篩選。</p></div>
+<div class="toolbar"><input id="search" type="search" placeholder="搜尋文章，例如：預算、工具、時間管理" aria-label="搜尋文章"><select id="categorySelect" aria-label="文章分類"><option value="">所有分類</option><option>生活效率</option><option>數位工具</option><option>聰明理財</option><option>實用資源</option></select></div>
+<div class="cards" id="articleCards">
+<article class="card" data-category="聰明理財" data-search="每月預算 收入 支出 儲蓄 理財"><div class="thumb"><span>聰明理財</span></div><div class="cardbody"><h3>每月預算怎麼安排？新手完整指南</h3><p>從收入、固定支出到儲蓄目標，建立一份容易執行的月預算。</p><div class="meta">入門指南 · 約 6 分鐘</div><a class="read" href="#budget-guide">閱讀指南 →</a></div></article>
+<article class="card" data-category="數位工具" data-search="免費 數位工具 軟體 安全 隱私"><div class="thumb t2"><span>數位工具</span></div><div class="cardbody"><h3>挑選免費數位工具前，先看這 5 件事</h3><p>從安全性、使用限制到資料匯出，評估工具是否真的適合你。</p><div class="meta">工具指南 · 約 5 分鐘</div><a class="read" href="#tool-guide">閱讀指南 →</a></div></article>
+<article class="card" data-category="生活效率" data-search="每週 待辦清單 時間管理 規劃"><div class="thumb t3"><span>生活效率</span></div><div class="cardbody"><h3>如何建立每週待辦清單？3 個簡單步驟</h3><p>把任務分類、安排優先順序，讓每週計畫更容易完成。</p><div class="meta">效率方法 · 約 4 分鐘</div><a class="read" href="#todo-guide">閱讀指南 →</a></div></article>
+<article class="card" data-category="實用資源" data-search="生活預算 計算器 免費 工具"><div class="thumb t4"><span>實用資源</span></div><div class="cardbody"><h3>免費生活預算計算器</h3><p>輸入每月收入與支出，即時查看收支結餘和儲蓄比例。</p><div class="meta">互動工具 · 免費使用</div><a class="read" href="#budget">立即使用 →</a></div></article>
+</div><div class="empty" id="noResults" hidden>沒有找到符合條件的文章，試試其他關鍵字。</div>
+</section>
+
+<section class="block" id="budget"><div class="section-head"><div class="kicker">FREE TOOL / 01</div><h2>DAYFORM Life Budget</h2><p>輸入收入、支出與儲蓄目標，即時掌握每月預算。資料只在目前瀏覽器頁面計算。</p></div>
+<div class="toolbox">
+<div class="panel"><h3>輸入每月預算</h3>
+<div class="field"><label for="income">每月可用收入</label><input id="income" type="number" min="0" step="1" value="30000"></div>
+<div class="field"><label for="housing">住宿／房租</label><input id="housing" type="number" min="0" step="1" value="8000"></div>
+<div class="field"><label for="food">餐飲</label><input id="food" type="number" min="0" step="1" value="6000"></div>
+<div class="field"><label for="transport">交通</label><input id="transport" type="number" min="0" step="1" value="1200"></div>
+<div class="field"><label for="phone">電話／網路</label><input id="phone" type="number" min="0" step="1" value="600"></div>
+<div class="field"><label for="study">學習／工作</label><input id="study" type="number" min="0" step="1" value="1000"></div>
+<div class="field"><label for="other">其他支出</label><input id="other" type="number" min="0" step="1" value="1500"></div>
+<div class="field"><label for="saving">每月預計儲蓄</label><input id="saving" type="number" min="0" step="1" value="5000"></div>
+<div class="actions"><button class="btn primary" id="resetBudget" type="button">恢復範例</button></div>
+<p class="hint">請輸入非負數字；計算結果僅供個人預算整理參考。</p></div>
+<div class="panel" aria-live="polite"><h3>你的預算結果</h3>
+<div class="result"><small>扣除支出與儲蓄目標後的餘額</small><div class="total" id="remaining">$6,700</div><div id="message">目前預算有結餘。</div></div>
+<div class="stat"><span>每月收入</span><strong id="rIncome">$30,000</strong></div>
+<div class="stat"><span>每月總支出</span><strong id="rExpense">$18,300</strong></div>
+<div class="stat"><span>預計儲蓄</span><strong id="rSaving">$5,000</strong></div>
+<div class="stat"><span>支出佔收入</span><strong id="rExpensePct">61%</strong></div>
+<div class="stat"><span>儲蓄佔收入</span><strong id="rSavingPct">17%</strong></div>
+<hr><div class="hint">支出比例</div><div class="bar"><div class="fill" id="barExpense"></div></div><div class="hint">儲蓄比例</div><div class="bar"><div class="fill" id="barSaving"></div></div>
+<div class="tip" id="tip">先記錄固定支出，再安排彈性花費，會更容易掌握預算。</div></div>
+</div></section>
+
+<section class="block" id="budget-guide"><div class="section-head"><div class="kicker">GUIDE / MONEY</div><h2>每月預算怎麼安排？新手完整指南</h2><p>先了解方法，再使用上方免費計算器試算。</p></div>
+<article class="article">
+<p>預算不是限制每一筆花費，而是先決定收入要如何分配。當你知道固定支出、日常開銷和想留下的金額，就比較容易做出符合自己情況的選擇。</p>
+<h4>一、先確認每月可用收入</h4><p>把每月實際能使用的收入列出來。若收入不固定，可以先用較保守的金額估算，避免把尚未確定的收入當成已經到手的錢。</p>
+<h4>二、整理固定與變動支出</h4><p>固定支出通常包含住宿、電話費或固定訂閱；變動支出可能包含餐飲、交通、娛樂和臨時購物。先回顧最近一至兩個月的紀錄，會比憑印象估算更準確。</p>
+<h4>三、設定可執行的儲蓄目標</h4><p>先設定一個不會讓必要生活開銷失衡的金額。若試算後餘額為負數，應重新檢視支出或調整目標，而不是勉強套用固定比例。</p>
+<h4>四、每週花 10 分鐘檢查</h4><p>每週簡單檢查餐飲、交通和其他彈性支出。月底再比較原本預算與實際花費，找出下個月可以改善的地方。</p>
+<h4>五、使用計算器做初步試算</h4><p>將收入與各類支出填入 DAYFORM Life Budget，觀察結餘、支出比例和儲蓄比例。試算結果是整理資訊的輔助，不是要求每個人都遵循同一種分配方式。</p>
+<div class="disclaimer">提醒：本文提供一般生活預算教育資訊，不構成個人化財務、投資或稅務建議。</div>
+</article></section>
+
+<section class="block" id="tool-guide"><div class="section-head"><div class="kicker">GUIDE / DIGITAL</div><h2>挑選免費數位工具前，先看這 5 件事</h2></div>
+<article class="article"><ol><li><b>隱私與資料用途：</b>了解工具會收集哪些資料，以及是否會用於其他用途。</li><li><b>免費方案限制：</b>確認容量、匯出、使用次數與功能限制。</li><li><b>資料可攜性：</b>確認能否下載或轉移自己的檔案。</li><li><b>裝置相容性：</b>檢查手機、平板和電腦是否都能順利使用。</li><li><b>維護與支援：</b>查看官方更新紀錄、說明文件與客服方式。</li></ol><p>免費不代表沒有成本。使用前先確認資料安全與服務條款，尤其避免把密碼、身分證件或敏感財務資料輸入不熟悉的平台。</p></article></section>
+
+<section class="block" id="todo-guide"><div class="section-head"><div class="kicker">GUIDE / LIFE</div><h2>如何建立每週待辦清單？3 個簡單步驟</h2></div>
+<article class="article"><h4>1. 先把事情全部寫下來</h4><p>把課業、工作、生活雜事和想完成的目標先集中記錄，不必一開始就排序。</p><h4>2. 分成「必須、重要、可延後」</h4><p>先處理有期限或會影響他人的事項，再安排重要但不急的任務。可延後的事情不需要塞滿每一天。</p><h4>3. 每天只挑出最重要的三件事</h4><p>保留休息與臨時狀況的空間。每週結束時花幾分鐘檢查哪些安排有效，再調整下一週清單。</p></article></section>
+
+<section class="block" id="resources"><div class="resource"><div><div class="kicker">FREE RESOURCES</div><h2>把複雜的事情，變簡單。</h2><p>先從免費預算工具開始，更多生活管理模板將逐步推出。</p></div><a class="btn primary" href="#budget">使用免費工具</a></div></section>
+<section class="block" id="about"><div class="about"><div><div class="kicker">ABOUT DAYFORM</div><h2>日常有解，<br>生活有形。</h2></div><div><p>DAYFORM 日形研究所是一個整理生活資訊、數位工具與實用方法的平台。我們相信，好的資訊不只是被讀過，更應該能在生活中派上用場。</p><p>我們會持續測試工具、整理步驟，並分享清楚、可執行的內容，陪你把每天的小問題，一件一件變簡單。</p><p>聯絡信箱：正式上線前請替換成品牌專用信箱。</p></div></div></section>
+</div></main>
+<footer><div class="wrap foot"><span>© DAYFORM 日形研究所 · Make Everyday Easier.</span><span>一般資訊分享；使用工具前請自行確認資料正確性。</span></div></footer>
+<script>
+const money=n=>new Intl.NumberFormat("zh-TW",{style:"currency",currency:"TWD",maximumFractionDigits:0}).format(n);
+const val=id=>Math.max(0,Number(document.getElementById(id).value)||0);
+function calculateBudget(){
+ const income=val("income"), expense=["housing","food","transport","phone","study","other"].reduce((s,id)=>s+val(id),0), saving=val("saving");
+ const remain=income-expense-saving, pct=n=>income>0?Math.round(n/income*100):0;
+ document.getElementById("remaining").textContent=money(remain);
+ document.getElementById("rIncome").textContent=money(income);
+ document.getElementById("rExpense").textContent=money(expense);
+ document.getElementById("rSaving").textContent=money(saving);
+ document.getElementById("rExpensePct").textContent=pct(expense)+"%";
+ document.getElementById("rSavingPct").textContent=pct(saving)+"%";
+ document.getElementById("barExpense").style.width=Math.min(100,pct(expense))+"%";
+ document.getElementById("barSaving").style.width=Math.min(100,pct(saving))+"%";
+ let message,tip;
+ if(!income){message="請先輸入每月收入。";tip="輸入收入後，就能計算預算分配。"}
+ else if(remain<0){message="支出與儲蓄目標超過收入 "+money(-remain)+"。";tip="先檢查可調整支出，或重新設定本月儲蓄目標。"}
+ else if(remain===0){message="預算剛好分配完畢。";tip="目前沒有額外緩衝，可評估預留彈性支出。"}
+ else{message="目前預算有結餘 "+money(remain)+"。";tip="先記錄固定支出，再安排彈性花費，會更容易掌握預算。"}
+ document.getElementById("message").textContent=message;document.getElementById("tip").textContent=tip;
+}
+["income","housing","food","transport","phone","study","other","saving"].forEach(id=>document.getElementById(id).addEventListener("input",calculateBudget));
+document.getElementById("resetBudget").addEventListener("click",()=>{const d={income:30000,housing:8000,food:6000,transport:1200,phone:600,study:1000,other:1500,saving:5000};Object.entries(d).forEach(([k,v])=>document.getElementById(k).value=v);calculateBudget()});
+const search=document.getElementById("search"), select=document.getElementById("categorySelect"), cards=[...document.querySelectorAll("#articleCards .card")];
+function filterArticles(){const q=search.value.trim().toLowerCase(),cat=select.value;let count=0;cards.forEach(c=>{const ok=(!cat||c.dataset.category===cat)&&(!q||(c.dataset.search+" "+c.innerText).toLowerCase().includes(q));c.hidden=!ok;if(ok)count++});document.getElementById("noResults").hidden=count!==0}
+search.addEventListener("input",filterArticles);select.addEventListener("change",filterArticles);
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{select.value=b.dataset.category;filterArticles();document.getElementById("articles").scrollIntoView({behavior:"smooth"})}));
+calculateBudget();
+</script>
+</body></html>
