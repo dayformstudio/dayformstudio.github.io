@@ -87,5 +87,19 @@ function renderLedger(){const month=ledgerMonth.value||monthISO(localDate),rows=
 document.getElementById('addLedger').addEventListener('click',()=>{const amount=Number(document.getElementById('ledgerAmount').value),date=document.getElementById('ledgerDate').value;if(!date||!Number.isFinite(amount)||amount<=0){alert('請輸入有效日期與大於 0 的金額。');return}ledger.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),created:Date.now(),type:ledgerType.value,date,amount:Math.round(amount*100)/100,category:ledgerCategory.value,payment:document.getElementById('ledgerPayment').value,note:document.getElementById('ledgerNote').value.trim()});saveLedger();document.getElementById('ledgerAmount').value='';document.getElementById('ledgerNote').value='';ledgerMonth.value=date.slice(0,7);renderLedger()});ledgerMonth.addEventListener('change',renderLedger);
 document.getElementById('syncLedger').addEventListener('click',()=>{const month=ledgerMonth.value||monthISO(localDate),total=ledger.filter(x=>x.type==='expense'&&x.date.slice(0,7)===month).reduce((a,x)=>a+x.amount,0);document.getElementById('expense').value=Math.round(total);budgetCalc();document.getElementById('budgetTool').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('ledgerTip').textContent=`已將 ${month} 的實際支出 ${fmt(total)} 帶入每月生活預算。`});
 document.getElementById('exportLedger').addEventListener('click',()=>{const header=['日期','收支類型','項目','金額','付款方式','備註'],lines=ledger.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(x=>[x.date,x.type==='income'?'收入':'支出',x.category,x.amount,x.payment,x.note].map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(','));downloadText('DAYFORM_記帳備份.csv',[header.join(','),...lines].join('\n'))});renderLedger();
+// DAYFORM Supabase 雲端連線
+const SUPABASE_URL = 'https://rzkmopawvcobockdrhsl.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_Wjjn1ql244f8cUiFu4CHOg_5P06vynx';
 
+import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')
+  .then(({ createClient }) => {
+    window.dayformSupabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+    console.log('DAYFORM Supabase connected');
+  })
+  .catch(error => {
+    console.error('Supabase connection failed:', error);
+  });
 </script></body></html>
