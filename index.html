@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f4f0">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07150f">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DAYFORM"><meta name="mobile-web-app-capable" content="yes"><meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <meta name="description" content="DAYFORM｜每一筆，都只是生活的一部分。輕鬆記帳、看見生活目標，慢慢了解自己的金錢習慣。">
 <title>DAYFORM｜每一筆，都只是生活的一部分。</title>
 <style>
@@ -200,149 +202,88 @@ input[type="month"]:focus,input[type="date"]:focus,input[type="number"]:focus,in
 }
 
 
-/* DAYFORM V2.1 — restrained glass and metal material animation */
-.jar-stage{
-  background:
-    radial-gradient(ellipse at 50% 78%,#b8c9ad24 0,transparent 62%),
-    linear-gradient(180deg,#ffffff04,#ffffff00);
-}
-.jar-stage:before{display:none}
-.jar-stage:after{display:none}
-.jar{
-  transform-style:preserve-3d;
-  background:
-    linear-gradient(100deg,#ffffff58 0%,#d8e7d62c 18%,#ffffff12 42%,#dce9dc30 76%,#ffffff52 100%);
-  border-color:#e5eee0b8;
-  box-shadow:
-    inset 11px 0 18px #ffffff42,
-    inset -8px 0 16px #d6e5d52b,
-    inset 0 -10px 18px #d4e3d12b,
-    0 22px 34px #07150c4a;
-}
-.jar:before{
-  left:22px;width:13px;filter:blur(5px);opacity:.78;
-}
-.jar-fill{
-  background:linear-gradient(180deg,#dce8c7 0%,#a8bd91 42%,#6f8b68 100%);
-  opacity:.48;
-}
-.jar-fill:after{display:none}
-.jar-lid{
-  background:linear-gradient(180deg,#f1e5c5 0%,#b9a477 38%,#796847 100%);
-  box-shadow:0 3px 7px #07150c55,inset 0 1px 1px #fff9;
-}
-.coins{
-  inset:auto 13px 12px;
-  gap:1px 3px;
-  align-content:flex-end;
-  justify-content:center;
-  perspective:500px;
-}
-.coin{
-  position:relative;
-  flex:0 0 27px;
-  width:27px;height:27px;
-  border-radius:50%;
-  border:1px solid #8e6a2d;
-  background:
-    radial-gradient(circle at 34% 27%,#fff5d5 0%,#e9cc80 20%,#c49a48 57%,#8e672b 100%);
-  box-shadow:
-    inset 0 0 0 2px #f3dda0a8,
-    inset 0 0 0 4px #b1843c,
-    inset 0 1px 3px #fff9,
-    0 2px 0 #765322,
-    0 3px 4px #07150c30;
-  transform:rotateX(58deg);
-  transform-origin:center;
-  animation:coinSettle .5s cubic-bezier(.2,.7,.2,1) both;
-}
-.coin:before{
-  content:"";
-  position:absolute;inset:6px;
-  border:1px solid #9b7434a8;border-radius:50%;
-  box-shadow:inset 0 1px 1px #fff8;
-}
-.coin:after{
-  content:"";
-  position:absolute;inset:10px;
-  border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#fff0b9,#bd9141 72%);
-  opacity:.8;
-}
-.jar-name{display:none}
-.sprout{display:none}
-.jar.saving{
-  animation:jarImpact .62s cubic-bezier(.2,.7,.25,1);
-  filter:none;
-  box-shadow:
-    inset 11px 0 18px #ffffff42,
-    inset -8px 0 16px #d6e5d52b,
-    0 24px 38px #07150c5a;
-}
-.jar-stage.celebrate{background:radial-gradient(ellipse at 50% 78%,#dce9d21c 0,transparent 68%)}
-.jar-stage.celebrate:before,.jar-stage.celebrate:after{display:none!important}
-.jar-stage.celebrate .jar-fill{animation:none;filter:none}
-.coin-drop{
-  position:absolute;z-index:10;left:50%;top:30px;
-  width:30px;height:30px;border-radius:50%;
-  border:1px solid #8d682b;
-  background:
-    radial-gradient(circle at 32% 25%,#fff8dc 0%,#efd58e 18%,#d2aa59 52%,#99702f 100%);
-  box-shadow:
-    inset 0 0 0 2px #f7e7b6,
-    inset 0 0 0 4px #b78a3e,
-    inset 0 1px 3px #fff,
-    0 3px 0 #765322,
-    0 7px 12px #07150c45;
-  transform-style:preserve-3d;
-  backface-visibility:visible;
-  pointer-events:none;
-  animation:coinDropReal 1.18s cubic-bezier(.22,.72,.24,1) both;
-  will-change:transform,opacity;
-}
-.coin-drop:before{
-  content:"";position:absolute;inset:6px;border:1px solid #9b7434;
-  border-radius:50%;box-shadow:inset 0 1px 1px #fff8;
-}
-.coin-drop:after{
-  content:"";position:absolute;inset:10px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#fff0b9,#bd9141 75%);
-}
-.coin-spark{display:none!important}
-@keyframes coinDropReal{
-  0%{transform:translate(-50%,-18px) rotateX(8deg) rotateY(0deg) rotateZ(-8deg) scale(.82);opacity:0}
-  9%{opacity:1}
-  34%{transform:translate(calc(-50% + 3px),58px) rotateX(48deg) rotateY(160deg) rotateZ(92deg) scale(1)}
-  62%{transform:translate(calc(-50% - 2px),128px) rotateX(72deg) rotateY(300deg) rotateZ(188deg) scale(.98)}
-  78%{transform:translate(calc(-50% + 1px),158px) rotateX(78deg) rotateY(350deg) rotateZ(205deg) scale(.96)}
-  89%{transform:translate(-50%,150px) rotateX(70deg) rotateY(360deg) rotateZ(180deg) scale(.96)}
-  100%{transform:translate(-50%,154px) rotateX(72deg) rotateY(360deg) rotateZ(180deg) scale(.94);opacity:0}
-}
-@keyframes jarImpact{
-  0%,100%{transform:translateY(0) scale(1)}
-  28%{transform:translateY(1px) scale(1.004,.997)}
-  55%{transform:translateY(0) scale(.999,1.001)}
-}
-@keyframes coinSettle{
-  from{transform:translateY(-7px) rotateX(58deg);opacity:.35}
-  to{transform:translateY(0) rotateX(58deg);opacity:1}
-}
+/* DAYFORM V2.2 — Atelier glass & minted metal treatment */
+.goal-panel{background:radial-gradient(ellipse at 18% 8%,#49634c 0%,transparent 42%),linear-gradient(135deg,#17271d 0%,#263b2c 48%,#14231a 100%);border:1px solid #536a55;box-shadow:0 26px 65px #15251c2b,inset 0 1px 0 #ffffff18}
+.goal-panel:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#d8e3cb 0.55px,transparent .7px);background-size:5px 5px;mask-image:linear-gradient(90deg,transparent,#000 30%,#000 85%,transparent)}
+.goal-panel:after{content:"";position:absolute;right:-100px;top:-150px;width:390px;height:390px;border-radius:50%;border:1px solid #d5dfc51c;box-shadow:0 0 0 22px #d5dfc50a,0 0 0 54px #d5dfc508;pointer-events:none}
+.goal-panel .goal-head,.goal-panel .goal-grid{position:relative;z-index:1}
+.goal-panel .goal-head h2,.goal-panel .goal-copy h3,.goal-panel .goal-saved,.goal-panel .goal-meta,.goal-panel .goal-note,.goal-panel .auto-equation,.goal-panel .auto-net{color:#f2f4ec}
+.goal-panel .section-label,.goal-panel .auto-kicker{color:#c1d0b6}
+.goal-panel .goal-auto{background:linear-gradient(145deg,#ffffff12,#ffffff08);border:1px solid #ffffff26;box-shadow:inset 0 1px 0 #ffffff12,0 12px 30px #09160d18;backdrop-filter:blur(8px)}
+.goal-panel .auto-equation b,.goal-panel .auto-net strong{color:#f5f5e9}
+.goal-panel .auto-net{border-top-color:#ffffff26}
+.goal-panel .goal-note{opacity:.72}
+.goal-panel .goal-empty-help{color:#d1dacb}
+.goal-panel .goal-empty-cta{background:linear-gradient(135deg,#d8c58c,#aa8a4d);color:#263326;box-shadow:0 8px 20px #07130c55}
+.jar-stage{height:290px;perspective:900px;background:radial-gradient(ellipse at 50% 82%,#d8e6c51c 0,transparent 68%);isolation:isolate}
+.jar-stage:before{content:"";position:absolute;width:252px;height:252px;border-radius:50%;border:1px solid #e0e9d41c;box-shadow:0 0 0 18px #e0e9d408,0 0 0 42px #e0e9d405;z-index:0}
+.jar-stage:after{pointer-events:none}
+.jar-lid{top:47px;width:116px;height:20px;left:calc(50% - 58px);border-radius:7px 7px 5px 5px;background:linear-gradient(180deg,#fff0bd 0%,#d8b86e 24%,#98743b 72%,#e4c77f 100%);border:1px solid #f5e2a6;box-shadow:0 3px 0 #73552d,0 8px 14px #06130b55,inset 0 1px 1px #fff9;z-index:4}
+.jar{width:190px;height:220px;margin-top:44px;border:2px solid #d9e9d6a8;border-top:8px solid #d9e9d6b8;border-radius:34px 34px 42px 42px/24px 24px 30px 30px;background:linear-gradient(105deg,#ffffff42 0%,#d9ebd42b 16%,#e6f1e21c 45%,#ffffff48 76%,#b6d0b526 100%);box-shadow:inset 8px 0 13px #fff7,inset -9px 0 18px #ffffff25,inset 0 -12px 20px #78956b38,0 24px 40px #08160d55,0 0 0 1px #ffffff26;backdrop-filter:blur(1px);transform-style:preserve-3d;overflow:hidden}
+.jar:before{left:17px;top:11px;width:20px;height:83%;background:linear-gradient(90deg,#ffffff08,#ffffffa6 48%,#ffffff12);filter:blur(5px);border-radius:20px;z-index:6}
+.jar:after{content:"";position:absolute;z-index:6;right:11px;top:19px;width:5px;height:72%;border-radius:50%;background:linear-gradient(180deg,#ffffff9c,#ffffff0a 72%,#ffffff50);filter:blur(1px);pointer-events:none}
+.jar-fill{background:linear-gradient(180deg,#dce9b8b8 0%,#a8bf83c9 38%,#66885dbf 100%);opacity:.7;box-shadow:inset 0 8px 12px #ffffff36}
+.jar-fill:after{height:3px;top:0;filter:blur(1px);opacity:.55}
+.coins{inset:auto 14px 12px;gap:5px 4px;justify-content:center;align-content:flex-end;perspective:500px}
+.coin{position:relative;width:31px;height:14px;flex:0 0 31px;border:1px solid #986a24;border-radius:50%;background:radial-gradient(ellipse at 34% 24%,#fff4bd 0%,#f2d77d 22%,#d6a943 57%,#9c6d25 100%);box-shadow:0 2px 0 #79531f,0 3px 4px #14201755,inset 0 1px 2px #fff9,inset 0 -2px 2px #875d25;transform:rotateX(8deg);animation:coinSettle .45s cubic-bezier(.2,.8,.25,1) both}
+.coin:before{content:"";position:absolute;inset:2px 3px;border:1px solid #fff2c66e;border-radius:50%;box-shadow:inset 0 0 0 1px #93692342}
+.coin:after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;font-size:7px;font-weight:900;color:#8e672b;text-shadow:0 1px #fff3}
+.jar-name{bottom:36px;background:#f6f4e8d9;color:#40523e;border:1px solid #ffffffa6;box-shadow:0 3px 9px #1c2c1b22}
+.sprout{filter:drop-shadow(0 1px 1px #243c24aa)}
+.coin-drop{width:35px;height:16px;border:1px solid #8c6225;border-radius:50%;background:radial-gradient(ellipse at 32% 22%,#fff6c8 0%,#f3d77d 19%,#d6a744 56%,#986a25 100%);box-shadow:0 2px 0 #704b1c,0 7px 12px #08150d66,inset 0 1px 2px #fff,inset 0 -2px 2px #875d25;transform-style:preserve-3d;backface-visibility:visible;animation:coinMintDrop 1.48s cubic-bezier(.18,.68,.22,1) both}
+.coin-drop:before{content:"";position:absolute;inset:2px 3px;border:1px solid #fff0bd8c;border-radius:50%;box-shadow:inset 0 0 0 1px #8e672b55}
+.coin-drop:after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:#936c2c;font-size:9px;text-shadow:0 1px #fff6}
+.coin-spark{display:none}
+.jar.saving{animation:jarImpact 1.05s cubic-bezier(.2,.72,.25,1);box-shadow:inset 8px 0 13px #fff7,inset -9px 0 18px #ffffff25,0 26px 44px #08160d66,0 0 0 1px #ffffff26}
+.jar-stage.celebrate{background:radial-gradient(ellipse at 50% 82%,#e0eacb20 0,transparent 70%)}
+.jar-stage.celebrate:before{animation:quietHalo 1.5s ease-out both}
+.jar-stage.celebrate:after{content:"";position:absolute;z-index:1;width:205px;height:205px;border:1px solid #e7d39a55;border-radius:50%;opacity:0;animation:quietHalo 1.15s ease-out both}
+@keyframes coinMintDrop{0%{transform:translate(-50%,-30px) rotateX(8deg) rotateZ(-18deg) scale(.7);opacity:0}9%{opacity:1}34%{transform:translate(calc(-50% + 5px),58px) rotateX(72deg) rotateZ(145deg) scale(1.05)}59%{transform:translate(calc(-50% - 3px),126px) rotateX(8deg) rotateZ(310deg) scale(.98)}76%{transform:translate(calc(-50% + 2px),158px) rotateX(72deg) rotateZ(405deg) scale(.92)}88%{transform:translate(-50%,146px) rotateX(8deg) rotateZ(450deg) scale(.94)}100%{transform:translate(-50%,151px) rotateX(8deg) rotateZ(470deg) scale(.9);opacity:0}}
+@keyframes jarImpact{0%,100%{transform:translateY(0) rotate(0)}22%{transform:translateY(3px) rotate(-.7deg)}43%{transform:translateY(-1px) rotate(.45deg)}67%{transform:translateY(0) rotate(-.18deg)}}
+@keyframes quietHalo{0%{transform:scale(.82);opacity:0}35%{opacity:.32}100%{transform:scale(1.12);opacity:0}}
+@media(max-width:760px){.jar-stage{height:270px}.jar{width:184px;height:205px;margin-top:30px}.jar-lid{top:29px;width:108px;left:calc(50% - 54px)}}
+@media(max-width:430px){.jar-stage{height:245px}.jar{width:168px;height:190px;margin-top:26px}.jar-lid{top:26px;width:100px;left:calc(50% - 50px)}}
+
+
+
+/* The former jar remains available in the goals section as a secondary progress visual. */
+.goal-panel .jar-stage{background:radial-gradient(ellipse at 50% 82%,#b8d3a51c 0,transparent 68%)}
+/* DAYFORM: Living Financial Universe — visual direction */
+:root{--paper:#06130f;--ink:#f0f3e9;--green:#9dbf98;--green-dark:#183a2d;--muted:#a5b2a8;--line:#ffffff20;--white:#10231d;--soft:#183128;--gold:#e4c77d;--red:#e58b79}
+body{background:radial-gradient(ellipse at 50% -20%,#1d4534 0%,#091a14 46%,#050d0a 100%);color:#edf2e8;background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(1px 1px at 12% 18%,#fff9 50%,transparent 100%),radial-gradient(1px 1px at 72% 28%,#e9d49a99 50%,transparent 100%),radial-gradient(1px 1px at 88% 72%,#fff8 50%,transparent 100%),radial-gradient(1px 1px at 32% 80%,#fff7 50%,transparent 100%);background-size:240px 220px,310px 270px,280px 260px,350px 310px;opacity:.35}
+.wrap{width:min(1240px,calc(100% - 42px))}header{background:#07150fe8;border-bottom:1px solid #ffffff1a}.brand{color:#f3f3e8}.brand small{color:#a8b7a8}.navlinks a{color:#c0cbbf}.navlinks a:hover{color:#f1d58e}.hero{padding:38px 0 4px}.hero .eyebrow{color:#b7d4a7}.hero h1{font-size:clamp(25px,4vw,38px);color:#f3f3e8}.hero p{color:#aab9ac}
+.dashboard{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}.panel{background:linear-gradient(145deg,#11271fef,#0a1b15f2);border:1px solid #c5d9c433;border-radius:24px;color:#eef3e8;box-shadow:0 20px 55px #0005;backdrop-filter:blur(16px)}.section-label{color:#a9c2a2}.subline,.goal-note,.goal-empty-help{color:#aebcaf}.track{background:#ffffff20}.track span{background:linear-gradient(90deg,#a5ca9a,#e5d08e)}
+.cosmos-hero{display:grid;grid-template-columns:minmax(260px,.82fr) minmax(360px,1.18fr);gap:10px;min-height:510px;padding:clamp(26px,4vw,54px);position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 73% 48%,#214b37 0%,#10291f 35%,#081711 75%);border-color:#b5d2b044}
+.cosmos-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#06130fbb 0%,transparent 72%),radial-gradient(ellipse at 70% 100%,#d0b56a22,transparent 40%)}
+.cosmos-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;z-index:2}.cosmos-kicker{font-size:10px;letter-spacing:.2em;color:#b6d49f;font-weight:850;display:flex;align-items:center;gap:9px}.cosmos-kicker i{width:7px;height:7px;border-radius:50%;background:#d8c47d;box-shadow:0 0 14px #e8d58a}.cosmos-copy h2{font-size:clamp(32px,4vw,54px);line-height:1.22;letter-spacing:-.045em;margin:18px 0 12px;color:#f5f3e9}.cosmos-copy>p{font-size:14px;color:#b4c2b5;margin:0;max-width:330px}.cosmos-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.cosmos-actions .btn{border-radius:99px;padding:12px 19px}.btn{background:#ffffff0c;border:1px solid #ffffff2a;color:#edf3e8}.btn.primary{background:linear-gradient(135deg,#d7c17d,#a5bd8c);border:0;color:#14251b;box-shadow:0 8px 24px #d5c17d2b}.cosmos-month{width:min(340px,100%);margin-top:30px;padding:17px 19px;border:1px solid #ffffff20;border-radius:17px;background:#ffffff09}.cosmos-month span,.cosmos-month small{display:block;color:#aebcaf;font-size:11px}.cosmos-month strong{display:block;font-size:27px;color:#f4f0df;font-variant-numeric:tabular-nums}.cosmos-month .track{height:5px;margin:10px 0 7px}.orbit-scene{position:relative;min-height:410px;display:grid;place-items:center;perspective:900px}.planet-halo{position:absolute;width:min(390px,70vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#d4c47b22 0%,#b4d5a011 44%,transparent 70%);filter:blur(12px);animation:haloPulse 6s ease-in-out infinite}.planet{position:relative;width:clamp(210px,25vw,310px);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;background:radial-gradient(circle at 32% 24%,#e5d9a8 0%,#a9bd8b 9%,#456d4e 24%,#1c4937 48%,#102a22 68%,#07140f 100%);border:1px solid #e7dba777;box-shadow:inset -28px -24px 50px #020b08c9,inset 12px 10px 32px #f3e6b766,0 0 0 10px #c6d5ad0b,0 0 60px #c6b36a3d;z-index:3;animation:planetFloat 7s ease-in-out infinite}.planet:before{content:"";position:absolute;inset:8%;border-radius:50%;border:1px solid #f3e3a555;box-shadow:inset 0 0 28px #e8d18b2a}.planet:after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 36%,#ffffff20 48%,transparent 58%);transform:rotate(-15deg);animation:planetGlint 8s ease-in-out infinite}.planet-shine{position:absolute;top:13%;left:19%;width:34%;height:13%;border-radius:50%;background:#fff8;filter:blur(16px);transform:rotate(-32deg)}.planet-label{font-size:12px;letter-spacing:.12em;color:#e8edda;z-index:2}.planet strong{font-size:clamp(26px,3vw,39px);letter-spacing:-.04em;color:#fff7df;font-variant-numeric:tabular-nums;z-index:2;margin:6px 0}.planet small{font-size:10px;color:#d1ddc7;z-index:2}.orbit{position:absolute;border:1px solid #d9c78277;border-radius:50%;width:94%;height:35%;transform:rotate(-23deg);z-index:1;box-shadow:0 0 12px #c8b87916}.orbit-a{width:100%;height:40%;transform:rotate(-24deg)}.orbit-b{width:84%;height:56%;transform:rotate(31deg);border-color:#b9d5b65c}.orbit-c{width:112%;height:22%;transform:rotate(9deg);border-color:#ffffff26}.orbit-dot{position:absolute;width:9px;height:9px;border-radius:50%;z-index:4;box-shadow:0 0 15px currentColor}.dot-a{background:#e5ce86;color:#e5ce86;top:29%;left:17%}.dot-b{background:#b8d7b7;color:#b8d7b7;bottom:25%;right:18%}.dot-c{background:#e28e70;color:#e28e70;top:66%;left:19%}.satellite{position:absolute;z-index:5;padding:10px 14px;border:1px solid #ffffff35;border-radius:14px;background:#0c211bd9;box-shadow:0 12px 28px #0005;backdrop-filter:blur(10px);font-size:10px;color:#b8c8b6}.satellite b{display:block;color:#f5edda;font-size:13px;margin-top:2px}.satellite-income{top:14%;left:2%}.satellite-expense{right:0;bottom:17%}.starfield{position:absolute;inset:0;background:radial-gradient(2px 2px at 20% 25%,#fff9 50%,transparent 100%),radial-gradient(1px 1px at 83% 18%,#fff9 50%,transparent 100%),radial-gradient(2px 2px at 70% 82%,#e9d28b 50%,transparent 100%);opacity:.6;pointer-events:none}
+.goal-panel{background:linear-gradient(145deg,#132a20,#0a1a14);border-color:#c5d9c433}.goal-panel .jar-stage{filter:saturate(.7)}.goal-panel .goal-copy h3{color:#f3f1e6}.goal-panel .goal-saved{color:#f3e7c7}.goal-panel .goal-empty-cta{background:linear-gradient(135deg,#d7c17d,#a5bd8c);color:#14251b}.below{display:grid;grid-template-columns:1fr 1.2fr;gap:18px}.below .panel{background:linear-gradient(145deg,#12271f,#0a1914)}.section-title{color:#f2f3e9}.field label{color:#b8c5b7}.field input,.field select,.cloud-controls input,.modal-field input{background:#081811;color:#eef3e8;border-color:#ffffff2b}.field input::placeholder,.cloud-controls input::placeholder{color:#829388}.ledger-summary>div{background:#ffffff0c;border:1px solid #ffffff12}.ledger-summary small{color:#a8b8aa}.ledger-summary strong{color:#f2eddb}.recent-list,.ledger-table-wrap{color:#edf2e8}.ledger-table th{color:#afc0b0}.ledger-table td{border-color:#ffffff1b}.cloud-box{background:#ffffff0a;border-color:#ffffff20}.cloud-box p,.notice{color:#b0beb1}.modal{background:#10231c;color:#eef3e8;border-color:#ffffff2a}.modal p,.modal-help{color:#b2c1b3}footer{color:#93a497;border-color:#ffffff1a}
+@keyframes planetFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}@keyframes haloPulse{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.05)}}@keyframes planetGlint{0%,60%,100%{opacity:0;transform:translateX(-18%) rotate(-15deg)}72%{opacity:1}90%{opacity:0;transform:translateX(18%) rotate(-15deg)}}
+@media(max-width:760px){.wrap{width:min(100% - 26px,620px)}.cosmos-hero{grid-template-columns:1fr;padding:26px 21px 20px;min-height:0}.cosmos-copy h2{font-size:35px;margin:14px 0 8px}.cosmos-copy>p{font-size:12px}.cosmos-actions{margin-top:17px}.cosmos-month{margin-top:18px}.orbit-scene{min-height:340px;margin-top:0}.planet{width:220px}.satellite-income{left:0;top:13%}.satellite-expense{right:0;bottom:12%}.below{grid-template-columns:1fr}.goal-grid{grid-template-columns:130px 1fr}.navlinks{gap:13px}.hero{padding-top:27px}.hero h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.planet,.planet-halo,.planet:after{animation:none!important;transition:none!important}}
+
+
+/* DAYFORM iPhone App shell */
+html{min-height:100%;-webkit-text-size-adjust:100%;overscroll-behavior-y:contain}
+body{min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom)}
+button,a,input,select{touch-action:manipulation}
+input,select,textarea{font-size:16px!important}
 @media(max-width:760px){
-  .jar-stage{overflow:hidden}
-  .coin-drop{top:20px}
-  @keyframes coinDropReal{
-    0%{transform:translate(-50%,-12px) rotateX(8deg) rotateY(0) rotateZ(-8deg) scale(.82);opacity:0}
-    9%{opacity:1}
-    34%{transform:translate(calc(-50% + 3px),48px) rotateX(48deg) rotateY(160deg) rotateZ(92deg)}
-    62%{transform:translate(calc(-50% - 2px),112px) rotateX(72deg) rotateY(300deg) rotateZ(188deg)}
-    78%{transform:translate(calc(-50% + 1px),140px) rotateX(78deg) rotateY(350deg) rotateZ(205deg)}
-    89%{transform:translate(-50%,134px) rotateX(70deg) rotateY(360deg) rotateZ(180deg)}
-    100%{transform:translate(-50%,138px) rotateX(72deg) rotateY(360deg) rotateZ(180deg);opacity:0}
-  }
+ header{padding-top:env(safe-area-inset-top)}
+ .nav{min-height:58px;flex-direction:row;align-items:center;padding:8px 0}
+ .navlinks{display:none}
+ main.wrap{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+ .app-tabbar{position:fixed;z-index:40;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:8px 6px 7px;border:1px solid #d3dfd02b;border-radius:20px;background:#07150fee;backdrop-filter:blur(20px);box-shadow:0 10px 35px #0008}
+ .app-tabbar a{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 1px;color:#b9c8bb;text-decoration:none;font-size:10px;font-weight:700;border-radius:12px}
+ .app-tabbar a:active,.app-tabbar a:focus{background:#ffffff16;color:#f0d99a;outline:none}
+ .app-tabbar .tab-icon{font-size:19px;line-height:1.2}
+ .cosmos-hero{border-radius:22px}
+ .panel{scroll-margin-top:78px}
+ .modal-backdrop{padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+ .modal{max-height:calc(100dvh - 40px);overflow:auto}
 }
-@media(prefers-reduced-motion:reduce){
-  .coin,.coin-drop,.jar.saving{animation:none!important}
-}
+@media(min-width:761px){.app-tabbar{display:none}}
+@media(display-mode:standalone){header{padding-top:env(safe-area-inset-top)}footer{padding-bottom:calc(24px + env(safe-area-inset-bottom))}}
 
 </style>
 </head><body>
@@ -350,7 +291,7 @@ input[type="month"]:focus,input[type="date"]:focus,input[type="number"]:focus,in
 <main class="wrap" id="home">
 <section class="hero"><div class="eyebrow">YOUR MONEY, YOUR LIFE</div><h1>每一筆，都只是生活的一部分。</h1><p>不用完美記帳，也不用急著改變。從今天開始，慢慢了解自己的金錢生活。</p></section>
 <section class="dashboard">
- <article class="panel"><div class="section-label">THIS MONTH · 本月支出</div><div class="spend-amount" id="homeExpense">NT$0</div><div class="subline" id="budgetCaption">先記錄生活，不必急著設定預算。</div><div class="track"><span id="budgetProgress"></span></div><div class="subline" id="budgetRemaining">你可以依照自己的步調安排。</div><div class="quick-add"><button class="btn primary" id="focusRecord">＋ 記錄一筆</button><button class="btn" id="setBudgetBtn">設定預算</button></div></article>
+ <article class="panel cosmos-hero"><div class="cosmos-copy"><div class="cosmos-kicker"><i></i> YOUR FINANCIAL UNIVERSE</div><h2>每一筆，<br>都在構成你的生活。</h2><p>看見金錢流動，也看見自己正在前進的方向。</p><div class="cosmos-actions"><button class="btn primary" id="focusRecord">＋ 記錄一筆</button><button class="btn" id="setBudgetBtn">設定本月預算</button></div><div class="cosmos-month"><span>本月支出</span><strong id="homeExpense">NT$0</strong><small id="budgetCaption">先記錄生活，不必急著設定預算。</small><div class="track"><span id="budgetProgress"></span></div><small id="budgetRemaining">你可以依照自己的步調安排。</small></div></div><div class="orbit-scene" aria-label="代表目前收支結餘的星體視覺"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><span class="orbit-dot dot-a"></span><span class="orbit-dot dot-b"></span><span class="orbit-dot dot-c"></span><div class="planet-halo"></div><div class="planet"><div class="planet-shine"></div><div class="planet-label">目前收支結餘</div><strong id="heroBalance">NT$0</strong><small>依所有記帳紀錄計算</small></div><div class="satellite satellite-income"><span>↗ 本月收入</span><b id="heroIncome">NT$0</b></div><div class="satellite satellite-expense"><span>↘ 本月支出</span><b id="heroExpense">NT$0</b></div><div class="starfield"></div></div></article>
  <article class="panel goal-panel" id="goal"><div class="goal-head"><div><div class="section-label">A LITTLE CLOSER TO YOUR DREAM</div><h2>我的生活目標</h2></div><button class="btn" id="dreamEditBtn">編輯目標</button></div><div class="goal-grid"><div class="jar-stage" id="jarStage"><div class="jar-lid"></div><div class="jar" id="dreamJarVisual"><div class="jar-fill" id="jarFill"></div><div class="coins" id="jarCoins"></div><div class="sprout" id="jarSprout"></div><div class="jar-name" id="jarLabel">我的小目標</div></div></div><div class="goal-copy"><div class="section-label">CURRENT GOAL</div><h3 id="dreamName">還沒有設定目標</h3><p class="goal-empty-help" id="goalEmptyHelp">先選一個你真正想完成的目標，再設定自己的目標金額。目標完全由你決定。</p><button class="goal-empty-cta" id="goalEmptyCta" type="button">設定我的目標 <span aria-hidden="true">→</span></button><div class="goal-saved" id="dreamSaved">先開始記錄收入與支出</div><div class="track"><span id="dreamBar"></span></div><div class="goal-meta"><span id="dreamPercent">0% 已完成</span><span id="dreamRemaining">目標 NT$5,000</span></div><div class="goal-auto" id="goalAuto"><div class="auto-kicker">AUTOMATIC SAVINGS · 自動累積</div><div class="auto-equation"><span>累計收入</span><b id="dreamIncome">NT$0</b></div><div class="auto-equation"><span>累計支出</span><b id="dreamExpense">NT$0</b></div><div class="auto-net"><span>目前收支結餘</span><strong id="dreamNet">NT$0</strong></div><p class="goal-note" id="dreamAutoNote">依照所有記帳紀錄自動計算，不會實際轉移銀行存款。</p></div></div></div></article>
 </section>
 <section class="below">
@@ -359,6 +300,15 @@ input[type="month"]:focus,input[type="date"]:focus,input[type="number"]:focus,in
 </section>
 <section class="panel" id="account" style="margin-top:16px"><div class="section-label">ACCOUNT & CLOUD SYNC</div><h2 class="section-title" style="margin-top:4px">你的資料，由你掌握。</h2><div class="cloud-box"><strong style="font-size:13px">DAYFORM 雲端同步</strong><p id="cloudStatus">尚未登入。資料會先保存在這台裝置；登入後可載入雲端記帳資料。</p><div class="cloud-controls"><input id="cloudEmail" type="email" autocomplete="email" placeholder="電子郵件"><button class="btn primary" id="cloudLogin">寄送登入連結</button><button class="btn" id="cloudLogout" hidden>登出</button></div></div><div class="notice">目標存錢資料目前保存在本機瀏覽器，尚未同步到 Supabase。清除瀏覽器資料前，請先匯出記帳 CSV。登入服務使用電子郵件連結。</div></section>
 </main><footer><div class="wrap">© DAYFORM · 每一筆，都只是生活的一部分。 <span style="float:right">Make Everyday Easier.</span></div></footer>
+
+<nav class="app-tabbar" aria-label="主要導覽">
+<a href="#home"><span class="tab-icon">⌂</span><span>首頁</span></a>
+<a href="#goal"><span class="tab-icon">✧</span><span>目標</span></a>
+<a href="#record"><span class="tab-icon">＋</span><span>記帳</span></a>
+<a href="#history"><span class="tab-icon">▤</span><span>紀錄</span></a>
+<a href="#account"><span class="tab-icon">◎</span><span>帳號</span></a>
+</nav>
+
 <div class="modal-backdrop" id="budgetModal" role="dialog" aria-modal="true" aria-labelledby="budgetModalTitle"><div class="modal"><div class="eyebrow">A GENTLE CHECK-IN</div><h3 id="budgetModalTitle">這個月的支出比原先安排多了一些。</h3><p id="budgetModalText"></p><p>接下來，你想怎麼安排？</p><div class="modal-actions"><button class="btn" id="relaxedMode">維持輕鬆管理</button><button class="btn primary" id="strictMode">我想加強管理</button></div><button class="btn" style="margin-top:10px;width:100%" id="closeBudgetModal">稍後再決定</button></div></div>
 
 <div class="modal-backdrop input-modal" id="inputModal" role="dialog" aria-modal="true" aria-labelledby="inputModalTitle">
@@ -420,21 +370,24 @@ $('relaxedMode').addEventListener('click',()=>{budgetMode='relaxed';localStorage
 function allTimeLedgerTotals(){const income=ledger.filter(x=>x.type==='income').reduce((sum,x)=>sum+(Number(x.amount)||0),0);const expense=ledger.filter(x=>x.type==='expense').reduce((sum,x)=>sum+(Number(x.amount)||0),0);return{income,expense,net:income-expense}}
 function animateAutoCoins(){
  const stage=$('jarStage'),jar=$('dreamJarVisual');
- if(!stage||!jar||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- stage.classList.remove('celebrate');jar.classList.remove('saving');
- stage.querySelectorAll('.coin-drop,.coin-spark').forEach(node=>node.remove());
- void stage.offsetWidth;
+ if(!stage||!jar)return;
+ stage.querySelectorAll('.coin-drop,.coin-spark').forEach(el=>el.remove());
+ stage.classList.remove('celebrate');jar.classList.remove('saving');void stage.offsetWidth;
  stage.classList.add('celebrate');jar.classList.add('saving');
- const drop=document.createElement('i');
- drop.className='coin-drop';
+ const drop=document.createElement('i');drop.className='coin-drop';
+ drop.style.setProperty('--coin-x','50%');
  stage.appendChild(drop);
- setTimeout(()=>drop.remove(),1350);
- setTimeout(()=>{stage.classList.remove('celebrate');jar.classList.remove('saving')},850);
+ drop.addEventListener('animationend',()=>drop.remove(),{once:true});
+ setTimeout(()=>{stage.classList.remove('celebrate');jar.classList.remove('saving')},1650);
 }
-function renderDream(){const panel=$('goal'),track=$('dreamBar').parentElement,sprout=$('jarSprout'),coins=$('jarCoins');coins.innerHTML='';const totals=allTimeLedgerTotals(),saved=Math.max(0,totals.net);$('dreamIncome').textContent=fmt(totals.income);$('dreamExpense').textContent=fmt(totals.expense);$('dreamNet').textContent=(totals.net<0?'−':'')+fmt(Math.abs(totals.net));$('dreamNet').classList.toggle('negative',totals.net<0);if(totals.net<0){$('dreamAutoNote').textContent=`目前支出比收入多 ${fmt(Math.abs(totals.net))}；收支結餘轉正後，目標進度會自動累積。`}else{$('dreamAutoNote').textContent='依照所有記帳紀錄自動計算，不會實際轉移銀行存款。'}if(!dreamGoal){panel.classList.add('is-empty');$('dreamEditBtn').textContent='設定目標';$('dreamName').textContent='先設定你的存錢目標';$('goalEmptyHelp').hidden=false;$('goalEmptyCta').hidden=false;$('jarLabel').textContent='等待你的夢想';$('dreamSaved').textContent='';$('dreamBar').style.width='0%';$('jarFill').style.height='0%';$('dreamPercent').textContent='目標由你決定';$('dreamRemaining').textContent='';track.hidden=true;sprout.style.height='0px';sprout.classList.remove('grown');lastDreamBalance=saved;return}panel.classList.remove('is-empty');$('goalEmptyHelp').hidden=true;$('goalEmptyCta').hidden=true;const target=Math.max(1,Number(dreamGoal.target)||1),pct=Math.min(100,saved/target*100);$('dreamEditBtn').textContent='編輯目標';$('dreamName').textContent=dreamGoal.name;$('jarLabel').textContent=dreamGoal.name;$('dreamSaved').textContent=fmt(saved);$('dreamBar').style.width=pct+'%';$('jarFill').style.height=pct+'%';$('dreamPercent').textContent=(pct<1&&saved>0?'<1%':Math.floor(pct)+'%')+' 已完成';$('dreamRemaining').textContent=saved>=target?'目標達成！':`目標 ${fmt(target)} · 還差 ${fmt(target-saved)}`;track.hidden=false;sprout.style.height=(pct>=75?52:pct>=50?38:pct>=25?22:0)+'px';sprout.classList.toggle('grown',pct>=25);const count=Math.min(24,Math.floor(pct/4)+Math.min(5,Math.floor(saved/1500)));for(let i=0;i<count;i++){const c=document.createElement('i');c.className='coin';coins.appendChild(c)}if(lastDreamBalance!==null&&saved>lastDreamBalance&&lastDreamBalance>=0)animateAutoCoins();lastDreamBalance=saved;localStorage.setItem(dreamKey,JSON.stringify(dreamGoal))}
+function renderDream(){const panel=$('goal'),track=$('dreamBar').parentElement,sprout=$('jarSprout'),coins=$('jarCoins');coins.innerHTML='';const totals=allTimeLedgerTotals(),saved=Math.max(0,totals.net);$('dreamIncome').textContent=fmt(totals.income);$('dreamExpense').textContent=fmt(totals.expense);$('dreamNet').textContent=(totals.net<0?'−':'')+fmt(Math.abs(totals.net));$('dreamNet').classList.toggle('negative',totals.net<0);$('heroBalance').textContent=(totals.net<0?'−':'')+fmt(Math.abs(totals.net));$('heroIncome').textContent=fmt(totals.income);$('heroExpense').textContent=fmt(totals.expense);if(totals.net<0){$('dreamAutoNote').textContent=`目前支出比收入多 ${fmt(Math.abs(totals.net))}；收支結餘轉正後，目標進度會自動累積。`}else{$('dreamAutoNote').textContent='依照所有記帳紀錄自動計算，不會實際轉移銀行存款。'}if(!dreamGoal){panel.classList.add('is-empty');$('dreamEditBtn').textContent='設定目標';$('dreamName').textContent='先設定你的存錢目標';$('goalEmptyHelp').hidden=false;$('goalEmptyCta').hidden=false;$('jarLabel').textContent='等待你的夢想';$('dreamSaved').textContent='';$('dreamBar').style.width='0%';$('jarFill').style.height='0%';$('dreamPercent').textContent='目標由你決定';$('dreamRemaining').textContent='';track.hidden=true;sprout.style.height='0px';sprout.classList.remove('grown');lastDreamBalance=saved;return}panel.classList.remove('is-empty');$('goalEmptyHelp').hidden=true;$('goalEmptyCta').hidden=true;const target=Math.max(1,Number(dreamGoal.target)||1),pct=Math.min(100,saved/target*100);$('dreamEditBtn').textContent='編輯目標';$('dreamName').textContent=dreamGoal.name;$('jarLabel').textContent=dreamGoal.name;$('dreamSaved').textContent=fmt(saved);$('dreamBar').style.width=pct+'%';$('jarFill').style.height=pct+'%';$('dreamPercent').textContent=(pct<1&&saved>0?'<1%':Math.floor(pct)+'%')+' 已完成';$('dreamRemaining').textContent=saved>=target?'目標達成！':`目標 ${fmt(target)} · 還差 ${fmt(target-saved)}`;track.hidden=false;sprout.style.height=(pct>=75?52:pct>=50?38:pct>=25?22:0)+'px';sprout.classList.toggle('grown',pct>=25);const count=Math.min(24,Math.floor(pct/4)+Math.min(5,Math.floor(saved/1500)));for(let i=0;i<count;i++){const c=document.createElement('i');c.className='coin';coins.appendChild(c)}if(lastDreamBalance!==null&&saved>lastDreamBalance&&lastDreamBalance>=0)animateAutoCoins();lastDreamBalance=saved;localStorage.setItem(dreamKey,JSON.stringify(dreamGoal))}
 $('goalEmptyCta').addEventListener('click',()=>$('dreamEditBtn').click());
 $('dreamEditBtn').addEventListener('click',async()=>{const name=await askInput({title:'你的生活目標',help:'為想實現的事情取個名字。',label:'目標名稱',type:'text',value:dreamGoal?.name||'',placeholder:'例如：日本旅行',saveText:'下一步'});if(name===null)return;if(!name.trim()){alert('請輸入目標名稱。');return}const targetValue=await askInput({title:'設定目標金額',help:'沒有標準答案，金額完全由你決定。',label:'目標金額（NT$）',value:dreamGoal?.target||'',placeholder:'輸入你想存到的金額',min:1,saveText:'完成設定'});if(targetValue===null)return;const target=Number(targetValue);if(!Number.isFinite(target)||target<=0){alert('請輸入大於 0 的目標金額。');return}dreamGoal={name:name.trim().slice(0,40),target:Math.round(target)};localStorage.setItem(dreamKey,JSON.stringify(dreamGoal));renderDream()});
 $('cloudLogin').addEventListener('click',async()=>{const email=$('cloudEmail').value.trim();if(!email){alert('請先輸入電子郵件。');return}if(!supabaseClient){setStatus('Supabase SDK 載入失敗，請重新整理。');return}setStatus('正在寄送登入連結…');const {error}=await supabaseClient.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});setStatus(error?'寄送失敗：'+error.message:'登入連結已寄出，請到信箱開啟連結完成登入。')});$('cloudLogout').addEventListener('click',async()=>{if(supabaseClient)await supabaseClient.auth.signOut()});
 if(supabaseClient){supabaseClient.auth.onAuthStateChange(async(event,session)=>{cloudUser=session?.user||null;$('cloudLogout').hidden=!cloudUser;$('cloudLogin').hidden=!!cloudUser;$('cloudEmail').hidden=!!cloudUser;if(cloudUser){setStatus('已登入：'+cloudUser.email+'。正在載入雲端記帳資料…');try{await loadCloudLedger(cloudUser);setStatus('雲端記帳已連線：'+cloudUser.email+'。生活目標設定保存在本機；累積金額依記帳資料自動計算。')}catch(e){setStatus('雲端讀取失敗：'+e.message)}}else setStatus('尚未登入。記帳資料先保存在本機；登入後可同步。')})}else setStatus('Supabase SDK 載入失敗，請檢查網路。');
 renderLedger();
+
+if('serviceWorker' in navigator && location.protocol==='https:'){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('DAYFORM offline setup:',err)));
+}
 </script></body></html>
